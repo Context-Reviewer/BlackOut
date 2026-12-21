@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlackOut — SkillWarz map journal</title>
+<meta name="description" content="Explore BlackOut, a community 6v6 SkillWarz map set in a water treatment plant. Compare builds, trace spawn routes and download playable TDM maps.">
+<meta property="og:image" content="https://Context-Reviewer.github.io/BlackOut/img/plant.webp">
+<meta name="theme-color" content="#111416"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin>
+</head><body>
+<header><div class="wrap bar"><a class="brand" href="#top"><img src="mark.svg" width="34" height="34" alt="">BLACKOUT</a>
+<nav id="nav"><a href="#journal">Journal</a><a href="#routes">Route explorer</a><a href="#feedback">Feedback</a><a href="#archive">Archive</a></nav>
+<a class="external" href="https://github.com/Context-Reviewer/BlackOut">GitHub ↗</a><button class="mobile" aria-controls="nav" aria-expanded="false">Menu</button></div></header>
+<main id="top">
+<section class="hero"><img id="scene" src="img/plant.webp" alt="Aerial view of the water treatment plant" fetchpriority="high">
+<div class="wrap front"><div class="eyebrow"><i></i> SkillWarz &nbsp;/&nbsp; Community map</div>
+<h1>BLACK<span>OUT</span></h1>
+<p>A night shift at the water treatment plant. Fight across the rooftops, cut through the pump halls or slip beneath the yard through the sluice.</p>
+<div class="meta">6v6 <b>/</b> Team Deathmatch <b>/</b> B13</div>
+<div class="actions"><a class="primary" href="#archive">Download map <span>↓</span></a><a class="outline" href="#routes">Explore routes <span>→</span></a></div>
+</div><div class="wrap sceneBar"><div class="sliderNav"><button aria-label="Previous view" id="back">←</button><button aria-label="Next view" id="next">→</button><small id="caption" aria-live="polite">01 / 03 &nbsp; Intake yard</small></div></div>
+</section>
+<section id="journal" class="wrap section"><div class="heading"><div><div class="eyebrow"><i></i> Development journal</div><h2>WHAT CHANGED</h2></div>
+<label>Compare release<select id="version"></select></label></div>
+<div class="compareGrid"><div><div class="compare" id="compare">
+<img id="old" alt="Previous build"><img id="fresh" alt="Revised build">
+<small id="previous"></small><small id="current"></small><div id="line"><span>↔</span></div>
+<input type="range" min="0" max="100" value="50" id="split" aria-label="Before and after split">
+</div><div class="tabs" id="views"></div></div>
+<article><small id="issue"></small><h3 id="change"></h3><p id="story"></p><ul id="notes"></ul>
+<button class="link share" data-section="journal">Copy comparison link ↗</button></article></div>
+<details><summary>Geometry & validation</summary><div class="stats" id="stats"></div><p id="validation"></p></details></section>
+<section class="band" id="routes"><div class="wrap section"><div class="heading"><div><div class="eyebrow"><i></i> Gameplay analysis</div><h2>ROUTE EXPLORER</h2></div><label>Map release<select id="build"></select></label></div>
+<div class="controls"><label>Destination<select id="target"></select></label><label>Starting positions<select id="spawn"><option value="-1">All 24 starts</option></select></label><label>Speed · m/s<input id="speed" type="number" min="1" max="20" step=".5" value="6"></label></div>
+<div class="mapBox"><canvas width="1440" height="930" id="map" aria-label="Overhead plan showing selected paths, spawn points and destination"></canvas>
+<aside><small id="measure">Mean approach</small><div id="results" aria-live="polite"></div><hr>
+<label><input type="checkbox" id="sight"> Sightline samples</label>
+<label><input type="checkbox" id="lower"> Lower canal plan</label>
+<p id="hint"></p><button class="link share" data-section="routes">Copy route link ↗</button></aside></div>
+<details><summary>How the analysis works</summary><p>Each of 24 starts is snapped to a nearby walkable cell and routed to 13 surface destinations. The graph checks standing clearance, rejects blocked edges and avoids diagonal corner cuts. Distance divided by your chosen speed gives an estimate. Acceleration, jumps, climbing, native object collisions and combat can change the result. The court marker stays upstairs even when the pickup is below it. The canal overlay shows the lower layout separately.</p><p>Eight fixed viewpoints test visibility to the starts against opaque geometry, including masked surfaces. A clear result at these points cannot rule out spawn traps elsewhere.</p></details></div></section>
+<section class="section wrap" id="feedback"><div class="heading"><div><div class="eyebrow"><i></i> Community playtesting</div><h2>FEEDBACK LOG</h2></div><a class="link" href="https://github.com/Context-Reviewer/BlackOut/issues/new">Submit feedback ↗</a></div>
+<div id="list"></div></section>
+<section class="band" id="archive"><div class="section wrap"><div class="eyebrow"><i></i> Release archive</div><h2>DOWNLOADS</h2>
+<p>Extract both files from one ZIP into <code>Documents/SkillWarz/Maps</code>. Select the listed map under custom Team Deathmatch. Each build has its own name and can be installed alongside the others.</p>
+<div id="downloads"></div><details><summary>Earlier development milestones</summary>
+<p><strong>0.37.1 &nbsp; Roof Muster</strong> &nbsp; Removed two rooftop inlays and restored the central roof surfaces.</p>
+<p><strong>0.37.0 &nbsp; Canal</strong> &nbsp; Introduced drainage channels and revised the gravel around the plant.</p>
+<p><strong>0.36.0 &nbsp; Flow</strong> &nbsp; Reworked traversal and the expanded metal on the hall catwalks and skybridge.</p></details></div></section>
+</main><footer class="wrap">BLACKOUT &nbsp; / &nbsp; Independent community project for SkillWarz <a href="#top">Back to top ↑</a></footer>
+<div role="status" id="toast"></div><script type="module" src="app.js"></script></body></html>
